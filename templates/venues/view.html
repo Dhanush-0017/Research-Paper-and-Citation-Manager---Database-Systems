@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Venue: {{ venue.name }}{% endblock %}
+{% block content %}
+<h2><i class="bi bi-building"></i> {{ venue.name }}</h2>
+<div class="card p-4 mt-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Venue ID</dt><dd class="col-sm-9">{{ venue.venue_id }}</dd>
+        <dt class="col-sm-3">Name</dt><dd class="col-sm-9">{{ venue.name }}</dd>
+        <dt class="col-sm-3">Type</dt><dd class="col-sm-9"><span class="badge bg-info">{{ venue.type }}</span></dd>
+        <dt class="col-sm-3">Publisher</dt><dd class="col-sm-9">{{ venue.publisher or '—' }}</dd>
+        <dt class="col-sm-3">Country</dt><dd class="col-sm-9">{{ venue.country or '—' }}</dd>
+    </dl>
+</div>
+<div class="mt-3">
+    <a href="{{ url_for('venues.edit_venue', venue_id=venue.venue_id) }}" class="btn btn-primary">Edit</a>
+    <a href="{{ url_for('venues.list_venues') }}" class="btn btn-secondary">Back to List</a>
+</div>
+
+{% if venue.papers %}
+<div class="card mt-4">
+    <div class="card-header"><i class="bi bi-file-earmark-text"></i> Papers in this Venue ({{ venue.papers|length }})</div>
+    <ul class="list-group list-group-flush">
+        {% for p in venue.papers %}
+        <li class="list-group-item">
+            <a href="{{ url_for('papers.view_paper', paper_id=p.paper_id) }}">{{ p.title }}</a>
+            <small class="text-muted">({{ p.pub_year }}) — {{ p.citation_count }} citations</small>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

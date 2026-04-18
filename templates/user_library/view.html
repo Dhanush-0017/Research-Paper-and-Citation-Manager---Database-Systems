@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ user.full_name }}'s Library{% endblock %}
+{% block content %}
+<h2><i class="bi bi-collection"></i> {{ user.full_name }}'s Library</h2>
+
+<!-- Saved papers -->
+<div class="card mt-3">
+    <div class="card-header">Saved Papers ({{ entries|length }})</div>
+    <ul class="list-group list-group-flush">
+        {% for e in entries %}
+        <li class="list-group-item">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <a href="{{ url_for('papers.view_paper', paper_id=e.paper.paper_id) }}"><strong>{{ e.paper.title }}</strong></a>
+                    <br><small class="text-muted">{{ e.paper.pub_year }} &middot; Saved {{ e.saved_at.strftime('%Y-%m-%d') if e.saved_at else '' }}</small>
+                    {% if e.notes %}<br><em class="text-secondary">{{ e.notes }}</em>{% endif %}
+                </div>
+                <div class="d-flex gap-1">
+                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#notes-{{ e.paper_id }}">Notes</button>
+                    <form method="POST" action="{{ url_for('user_library.remove_from_library', user_id=user.user_id, paper_id=e.paper_id) }}">
+                        <button class="btn btn-sm btn-outline-danger">Remove</button>
+                    </form>
+                </div>
+            </div>
+            <div class="collapse mt-2" id="notes-{{ e.paper_id }}">
+                <form method="POST" action="{{ url_for('user_library.edit_notes', user_id=user.user_id, paper_id=e.paper_id) }}" class="input-group">
+                    <input type="text" name="notes" class="form-control" value="{{ e.notes or '' }}" placeholder="Add personal notes...">
+                    <button class="btn btn-outline-primary">Save</button>
+                </form>
+            </div>
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted">No papers saved yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- Add paper to library -->
+{% if available_papers %}
+<div class="card mt-3">
+    <div class="card-header bg-success text-white"><i class="bi bi-plus-circle"></i> Add Paper to Library</div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('user_library.add_to_library', user_id=user.user_id) }}">
+            <div class="mb-2">
+                <select name="paper_id" class="form-select" required>
+                    {% for p in available_papers %}
+                    <option value="{{ p.paper_id }}">{{ p.title|truncate(70) }} ({{ p.pub_year }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-2">
+                <input type="text" name="notes" class="form-control" placeholder="Optional notes...">
+            </div>
+            <button type="submit" class="btn btn-success">Add to Library</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<div class="mt-3">
+    <a href="{{ url_for('user_library.list_libraries') }}" class="btn btn-secondary">Back to Libraries</a>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Report: Papers by Year{% endblock %}
+{% block content %}
+<h2><i class="bi bi-calendar3"></i> Papers by Year</h2>
+<p class="text-muted">SQL: SELECT pub_year, COUNT(*) FROM paper GROUP BY pub_year ORDER BY pub_year DESC</p>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead class="table-dark">
+                <tr><th>Publication Year</th><th>Paper Count</th></tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>{{ r.pub_year }}</td>
+                    <td><strong>{{ r.paper_count }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('reports.reports_index') }}" class="btn btn-secondary mt-3">Back to Reports</a>
+{% endblock %}

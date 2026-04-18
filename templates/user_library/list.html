@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}User Libraries{% endblock %}
+{% block content %}
+<h2><i class="bi bi-collection"></i> User Libraries</h2>
+<p class="text-muted">Select a user to view their saved papers.</p>
+<div class="row g-3">
+    {% for u in users %}
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ u.full_name }}</h5>
+                <p class="card-text text-muted">@{{ u.username }}</p>
+                <p class="card-text"><span class="badge bg-primary">{{ u.library_entries|length }}</span> saved papers</p>
+                <a href="{{ url_for('user_library.view_library', user_id=u.user_id) }}" class="btn btn-outline-primary btn-sm">View Library</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12"><p class="text-muted">No users found. Create a user first.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}

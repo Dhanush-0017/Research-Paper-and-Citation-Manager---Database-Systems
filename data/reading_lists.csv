@@ -1,0 +1,4 @@
+list_id,name,description,is_public,owner_id
+1,Transformer Papers,Key papers on the Transformer architecture and its applications,true,1
+2,Deep Learning Foundations,Foundational papers in deep learning,true,2
+3,Systems Papers,Distributed systems and infrastructure papers,false,3

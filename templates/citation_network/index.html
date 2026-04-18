@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Citation Network Search{% endblock %}
+{% block content %}
+
+<h2><i class="bi bi-diagram-3"></i> Citation Network Search</h2>
+<p class="text-muted">Select a paper to discover related papers by traversing citation links up to 3 levels deep.</p>
+
+<!-- Search Form -->
+<form method="GET" action="{{ url_for('citation_network.citation_network') }}" class="mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-8">
+            <label for="paper_id" class="form-label">Select a Paper</label>
+            <select name="paper_id" id="paper_id" class="form-select">
+                <option value="">-- Choose a paper --</option>
+                {% for paper in papers %}
+                <option value="{{ paper.paper_id }}"
+                    {% if selected_id == paper.paper_id %}selected{% endif %}>
+                    {{ paper.title }} ({{ paper.pub_year }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </div>
+</form>
+
+<!-- Results -->
+{% if selected_paper %}
+<h4 class="mt-4">Results for: <span class="text-info">{{ selected_paper.title }}</span></h4>
+
+{% if results %}
+<p class="text-muted">Found {{ results|length }} related paper(s), ranked by closeness and citation count.</p>
+
+<table class="table table-hover table-bordered mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Depth</th>
+            <th>Title</th>
+            <th>Year</th>
+            <th>Citations</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in results %}
+        <tr>
+            <td>
+                {% if row.depth == 1 %}
+                    <span class="badge bg-success">1 — Direct</span>
+                {% elif row.depth == 2 %}
+                    <span class="badge bg-warning text-dark">2 — Indirect</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ row.depth }} — Extended</span>
+                {% endif %}
+            </td>
+            <td><a href="{{ url_for('papers.view_paper', paper_id=row.paper_id) }}">{{ row.title }}</a></td>
+            <td>{{ row.pub_year }}</td>
+            <td>{{ "{:,}".format(row.citation_count) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+<div class="alert alert-warning mt-3">No related papers found in the citation network for this paper.</div>
+{% endif %}
+
+{% endif %}
+{% endblock %}

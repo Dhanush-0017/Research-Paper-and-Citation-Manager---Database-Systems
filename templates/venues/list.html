@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Venues{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-building"></i> Venues</h2>
+    <a href="{{ url_for('venues.create_venue') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Venue</a>
+</div>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr><th>ID</th><th>Name</th><th>Type</th><th>Publisher</th><th>Country</th><th>Papers</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for v in venues %}
+                <tr>
+                    <td>{{ v.venue_id }}</td>
+                    <td><a href="{{ url_for('venues.view_venue', venue_id=v.venue_id) }}">{{ v.name }}</a></td>
+                    <td><span class="badge bg-info">{{ v.type }}</span></td>
+                    <td>{{ v.publisher or '—' }}</td>
+                    <td>{{ v.country or '—' }}</td>
+                    <td><span class="badge bg-primary">{{ v.papers|length }}</span></td>
+                    <td>
+                        <a href="{{ url_for('venues.edit_venue', venue_id=v.venue_id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form method="POST" action="{{ url_for('venues.delete_venue', venue_id=v.venue_id) }}" class="d-inline" onsubmit="return confirm('Delete this venue?')">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="text-center text-muted">No venues found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

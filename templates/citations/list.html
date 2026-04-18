@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Citations{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-diagram-3"></i> Citation Links</h2>
+    <a href="{{ url_for('citations.create_citation') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Citation</a>
+</div>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr><th>Citing Paper</th><th></th><th>Cited Paper</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for c in citations %}
+                <tr>
+                    <td><a href="{{ url_for('papers.view_paper', paper_id=c.citing_paper_id) }}">{{ c.citing_title|truncate(50) }}</a></td>
+                    <td class="text-center"><i class="bi bi-arrow-right text-primary"></i></td>
+                    <td><a href="{{ url_for('papers.view_paper', paper_id=c.cited_paper_id) }}">{{ c.cited_title|truncate(50) }}</a></td>
+                    <td>
+                        <form method="POST" action="{{ url_for('citations.delete_citation') }}" class="d-inline" onsubmit="return confirm('Remove this citation link?')">
+                            <input type="hidden" name="citing_paper_id" value="{{ c.citing_paper_id }}">
+                            <input type="hidden" name="cited_paper_id" value="{{ c.cited_paper_id }}">
+                            <button class="btn btn-sm btn-outline-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4" class="text-center text-muted">No citation links found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<p class="text-muted mt-2">{{ citations|length }} citation link(s)</p>
+{% endblock %}

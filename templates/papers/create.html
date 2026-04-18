@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Add Paper{% endblock %}
+{% block content %}
+<h2><i class="bi bi-plus-circle"></i> Add Paper</h2>
+<div class="card p-4 mt-3">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Title *</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Abstract</label>
+            <textarea name="abstract" class="form-control" rows="4"></textarea>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Publication Year *</label>
+                <input type="number" name="pub_year" class="form-control" min="1900" max="2100" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">DOI</label>
+                <input type="text" name="doi" class="form-control" placeholder="e.g. 10.xxxx/xxxxx">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Citation Count</label>
+                <input type="number" name="citation_count" class="form-control" value="0" min="0">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Venue</label>
+            <select name="venue_id" class="form-select">
+                <option value="">No venue</option>
+                {% for v in venues %}
+                <option value="{{ v.venue_id }}">{{ v.name }} ({{ v.type }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Authors</label>
+            <select name="author_ids" class="form-select" multiple size="6">
+                {% for a in authors %}
+                <option value="{{ a.author_id }}">{{ a.first_name }} {{ a.last_name }} {% if a.affiliation %}({{ a.affiliation }}){% endif %}</option>
+                {% endfor %}
+            </select>
+            <small class="text-muted">Hold Ctrl/Cmd to select multiple authors. Order matters.</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Paper</button>
+        <a href="{{ url_for('papers.list_papers') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

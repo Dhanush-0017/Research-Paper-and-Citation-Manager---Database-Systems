@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Author: {{ author.first_name }} {{ author.last_name }}{% endblock %}
+{% block content %}
+<h2><i class="bi bi-person"></i> {{ author.first_name }} {{ author.last_name }}</h2>
+<div class="card p-4 mt-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Author ID</dt><dd class="col-sm-9">{{ author.author_id }}</dd>
+        <dt class="col-sm-3">First Name</dt><dd class="col-sm-9">{{ author.first_name }}</dd>
+        <dt class="col-sm-3">Last Name</dt><dd class="col-sm-9">{{ author.last_name }}</dd>
+        <dt class="col-sm-3">Email</dt><dd class="col-sm-9">{{ author.email or '—' }}</dd>
+        <dt class="col-sm-3">Affiliation</dt><dd class="col-sm-9">{{ author.affiliation or '—' }}</dd>
+    </dl>
+</div>
+<div class="mt-3">
+    <a href="{{ url_for('authors.edit_author', author_id=author.author_id) }}" class="btn btn-primary">Edit</a>
+    <a href="{{ url_for('authors.list_authors') }}" class="btn btn-secondary">Back to List</a>
+</div>
+
+{% if author.papers %}
+<div class="card mt-4">
+    <div class="card-header"><i class="bi bi-file-earmark-text"></i> Papers ({{ author.papers|length }})</div>
+    <ul class="list-group list-group-flush">
+        {% for p in author.papers %}
+        <li class="list-group-item">
+            <a href="{{ url_for('papers.view_paper', paper_id=p.paper_id) }}">{{ p.title }}</a>
+            <small class="text-muted">({{ p.pub_year }})</small>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+author_id,first_name,last_name,email,affiliation
+1,Ashish,Vaswani,avaswani@google.com,Google Brain
+2,Noam,Shazeer,,Google Brain
+3,Illia,Polosukhin,,Google Brain
+4,Jacob,Devlin,,Google AI Language
+5,Ming-Wei,Chang,,Google AI Language
+6,Kaiming,He,,Meta AI (FAIR)
+7,Xiangyu,Zhang,,Megvii Technology
+8,Shaoqing,Ren,,University of Science and Technology of China
+9,Jian,Sun,,Megvii Technology
+10,Tom,Brown,,OpenAI
+11,Benjamin,Mann,,OpenAI
+12,Dario,Amodei,,Anthropic
+13,Jeffrey,Dean,,Google
+14,Sanjay,Ghemawat,,Google
+15,Werner,Vogels,,Amazon
+16,Giuseppe,DeCandia,,Amazon
+17,Yann,LeCun,,Meta AI / NYU
+18,Yoshua,Bengio,,Mila / University of Montreal
+19,Geoffrey,Hinton,,University of Toronto
+20,Alex,Krizhevsky,,University of Toronto
+21,Ilya,Sutskever,,OpenAI
+22,Ian,Goodfellow,,DeepMind
+23,Jean,Pouget-Abadie,,University of Montreal
+24,Alec,Radford,,OpenAI
+25,Jeff,Wu,,OpenAI

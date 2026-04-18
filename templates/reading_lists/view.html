@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Reading List: {{ reading_list.name }}{% endblock %}
+{% block content %}
+<h2><i class="bi bi-bookmark"></i> {{ reading_list.name }}</h2>
+<div class="card p-4 mt-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">List ID</dt><dd class="col-sm-9">{{ reading_list.list_id }}</dd>
+        <dt class="col-sm-3">Owner</dt><dd class="col-sm-9"><a href="{{ url_for('users.view_user', user_id=reading_list.owner.user_id) }}">{{ reading_list.owner.full_name }}</a></dd>
+        <dt class="col-sm-3">Description</dt><dd class="col-sm-9">{{ reading_list.description or '—' }}</dd>
+        <dt class="col-sm-3">Public</dt><dd class="col-sm-9">{% if reading_list.is_public %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-secondary">No</span>{% endif %}</dd>
+        <dt class="col-sm-3">Created</dt><dd class="col-sm-9">{{ reading_list.created_at.strftime('%Y-%m-%d') if reading_list.created_at else '—' }}</dd>
+    </dl>
+</div>
+<div class="mt-3">
+    <a href="{{ url_for('reading_lists.edit_reading_list', list_id=reading_list.list_id) }}" class="btn btn-primary">Edit</a>
+    <a href="{{ url_for('reading_lists.list_reading_lists') }}" class="btn btn-secondary">Back to Lists</a>
+</div>
+
+<!-- Papers in this list -->
+<div class="card mt-4">
+    <div class="card-header"><i class="bi bi-file-earmark-text"></i> Papers in this List ({{ reading_list.papers|length }})</div>
+    <ul class="list-group list-group-flush">
+        {% for p in reading_list.papers %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <a href="{{ url_for('papers.view_paper', paper_id=p.paper_id) }}">{{ p.title }}</a>
+                <small class="text-muted">({{ p.pub_year }})</small>
+            </div>
+            <form method="POST" action="{{ url_for('reading_lists.remove_paper_from_list', list_id=reading_list.list_id, paper_id=p.paper_id) }}">
+                <button class="btn btn-sm btn-outline-danger">Remove</button>
+            </form>
+        </li>
+        {% else %}
+        <li class="list-group-item text-muted">No papers in this list yet.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- Add paper -->
+{% if available_papers %}
+<div class="card mt-3">
+    <div class="card-header bg-success text-white"><i class="bi bi-plus-circle"></i> Add a Paper</div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('reading_lists.add_paper_to_list', list_id=reading_list.list_id) }}" class="row g-2">
+            <div class="col-md-9">
+                <select name="paper_id" class="form-select" required>
+                    {% for p in available_papers %}
+                    <option value="{{ p.paper_id }}">{{ p.title|truncate(70) }} ({{ p.pub_year }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-success w-100">Add Paper</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

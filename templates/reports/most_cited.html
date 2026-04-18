@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Report: Most Cited Papers{% endblock %}
+{% block content %}
+<h2><i class="bi bi-trophy"></i> Top 10 Most Cited Papers</h2>
+<p class="text-muted">SQL: SELECT p.title, p.citation_count, v.name FROM paper p LEFT JOIN venue v ... ORDER BY citation_count DESC LIMIT 10</p>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead class="table-dark">
+                <tr><th>#</th><th>Title</th><th>Year</th><th>Venue</th><th>Citations</th></tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><a href="{{ url_for('papers.view_paper', paper_id=r.paper_id) }}">{{ r.title|truncate(60) }}</a></td>
+                    <td>{{ r.pub_year }}</td>
+                    <td>{{ r.venue_name or '—' }}</td>
+                    <td><span class="badge bg-warning text-dark fs-6">{{ r.citation_count }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('reports.reports_index') }}" class="btn btn-secondary mt-3">Back to Reports</a>
+{% endblock %}

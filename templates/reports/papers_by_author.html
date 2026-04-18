@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Report: Papers by Author{% endblock %}
+{% block content %}
+<h2><i class="bi bi-people"></i> Papers by Author</h2>
+<p class="text-muted">SQL: SELECT a.first_name, a.last_name, COUNT(pa.paper_id) FROM author a LEFT JOIN paper_author pa ... GROUP BY ... ORDER BY paper_count DESC</p>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead class="table-dark">
+                <tr><th>Author ID</th><th>Name</th><th>Affiliation</th><th>Paper Count</th></tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>{{ r.author_id }}</td>
+                    <td><a href="{{ url_for('authors.view_author', author_id=r.author_id) }}">{{ r.first_name }} {{ r.last_name }}</a></td>
+                    <td>{{ r.affiliation or '—' }}</td>
+                    <td><strong>{{ r.paper_count }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('reports.reports_index') }}" class="btn btn-secondary mt-3">Back to Reports</a>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Edit Paper{% endblock %}
+{% block content %}
+<h2><i class="bi bi-pencil"></i> Edit Paper</h2>
+<div class="card p-4 mt-3">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Title *</label>
+            <input type="text" name="title" class="form-control" value="{{ paper.title }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Abstract</label>
+            <textarea name="abstract" class="form-control" rows="4">{{ paper.abstract or '' }}</textarea>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Publication Year *</label>
+                <input type="number" name="pub_year" class="form-control" value="{{ paper.pub_year }}" min="1900" max="2100" required>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">DOI</label>
+                <input type="text" name="doi" class="form-control" value="{{ paper.doi or '' }}">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Citation Count</label>
+                <input type="number" name="citation_count" class="form-control" value="{{ paper.citation_count }}" min="0">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Venue</label>
+            <select name="venue_id" class="form-select">
+                <option value="">No venue</option>
+                {% for v in venues %}
+                <option value="{{ v.venue_id }}" {% if paper.venue_id == v.venue_id %}selected{% endif %}>{{ v.name }} ({{ v.type }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Authors</label>
+            <select name="author_ids" class="form-select" multiple size="6">
+                {% for a in authors %}
+                <option value="{{ a.author_id }}" {% if a.author_id in current_author_ids %}selected{% endif %}>{{ a.first_name }} {{ a.last_name }}</option>
+                {% endfor %}
+            </select>
+            <small class="text-muted">Hold Ctrl/Cmd to select multiple.</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{{ url_for('papers.view_paper', paper_id=paper.paper_id) }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Edit Venue{% endblock %}
+{% block content %}
+<h2><i class="bi bi-pencil"></i> Edit Venue: {{ venue.name }}</h2>
+<div class="card p-4 mt-3">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Venue Name *</label>
+            <input type="text" name="name" class="form-control" value="{{ venue.name }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Type *</label>
+            <select name="type" class="form-select" required>
+                <option value="journal" {% if venue.type == 'journal' %}selected{% endif %}>Journal</option>
+                <option value="conference" {% if venue.type == 'conference' %}selected{% endif %}>Conference</option>
+                <option value="preprint" {% if venue.type == 'preprint' %}selected{% endif %}>Preprint Server</option>
+                <option value="workshop" {% if venue.type == 'workshop' %}selected{% endif %}>Workshop</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Publisher</label>
+            <input type="text" name="publisher" class="form-control" value="{{ venue.publisher or '' }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Country</label>
+            <input type="text" name="country" class="form-control" value="{{ venue.country or '' }}">
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{{ url_for('venues.view_venue', venue_id=venue.venue_id) }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

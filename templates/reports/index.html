@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h2><i class="bi bi-bar-chart"></i> Reports &amp; Analytics</h2>
+<p class="text-muted">Database reporting queries using SQL with SELECT, JOIN, and GROUP BY.</p>
+<div class="row g-3 mt-2">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-building"></i> Papers by Venue</h5>
+                <p class="card-text">See how many papers are published in each venue (journal, conference, preprint server).</p>
+                <a href="{{ url_for('reports.papers_by_venue') }}" class="btn btn-primary">View Report</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-trophy"></i> Most Cited Papers</h5>
+                <p class="card-text">Top 10 papers ranked by citation count.</p>
+                <a href="{{ url_for('reports.most_cited_papers') }}" class="btn btn-primary">View Report</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-people"></i> Papers by Author</h5>
+                <p class="card-text">Number of papers each author has in the database.</p>
+                <a href="{{ url_for('reports.papers_by_author') }}" class="btn btn-primary">View Report</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-calendar3"></i> Papers by Year</h5>
+                <p class="card-text">Distribution of papers across publication years.</p>
+                <a href="{{ url_for('reports.papers_by_year') }}" class="btn btn-primary">View Report</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

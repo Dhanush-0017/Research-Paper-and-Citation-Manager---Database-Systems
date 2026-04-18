@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Add Citation{% endblock %}
+{% block content %}
+<h2><i class="bi bi-diagram-3"></i> Add Citation Link</h2>
+<div class="card p-4 mt-3">
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Citing Paper (the paper that contains the reference) *</label>
+            <select name="citing_paper_id" class="form-select" required>
+                <option value="">Select paper...</option>
+                {% for p in papers %}
+                <option value="{{ p.paper_id }}">{{ p.title|truncate(70) }} ({{ p.pub_year }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="text-center my-2"><i class="bi bi-arrow-down fs-3 text-primary"></i><br><small class="text-muted">cites</small></div>
+        <div class="mb-3">
+            <label class="form-label">Cited Paper (the paper being referenced) *</label>
+            <select name="cited_paper_id" class="form-select" required>
+                <option value="">Select paper...</option>
+                {% for p in papers %}
+                <option value="{{ p.paper_id }}">{{ p.title|truncate(70) }} ({{ p.pub_year }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Citation Link</button>
+        <a href="{{ url_for('citations.list_citations') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

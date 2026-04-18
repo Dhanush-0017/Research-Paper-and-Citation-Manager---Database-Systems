@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Report: Papers by Venue{% endblock %}
+{% block content %}
+<h2><i class="bi bi-building"></i> Papers by Venue</h2>
+<p class="text-muted">SQL: SELECT v.name, v.type, COUNT(p.paper_id) FROM venue v LEFT JOIN paper p ... GROUP BY ... ORDER BY paper_count DESC</p>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead class="table-dark">
+                <tr><th>Venue ID</th><th>Venue Name</th><th>Type</th><th>Paper Count</th></tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>{{ r.venue_id }}</td>
+                    <td><a href="{{ url_for('venues.view_venue', venue_id=r.venue_id) }}">{{ r.name }}</a></td>
+                    <td><span class="badge bg-info">{{ r.type }}</span></td>
+                    <td><strong>{{ r.paper_count }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<a href="{{ url_for('reports.reports_index') }}" class="btn btn-secondary mt-3">Back to Reports</a>
+{% endblock %}

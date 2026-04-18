@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Paper: {{ paper.title|truncate(50) }}{% endblock %}
+{% block content %}
+<h2><i class="bi bi-file-earmark-text"></i> {{ paper.title }}</h2>
+<div class="card p-4 mt-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Paper ID</dt><dd class="col-sm-9">{{ paper.paper_id }}</dd>
+        <dt class="col-sm-3">Title</dt><dd class="col-sm-9">{{ paper.title }}</dd>
+        <dt class="col-sm-3">Authors</dt>
+        <dd class="col-sm-9">
+            {% for row in author_rows %}
+                <a href="{{ url_for('authors.view_author', author_id=row.author_id) }}">{{ row.first_name }} {{ row.last_name }}</a>{% if not loop.last %}, {% endif %}
+            {% else %}
+                —
+            {% endfor %}
+        </dd>
+        <dt class="col-sm-3">Year</dt><dd class="col-sm-9">{{ paper.pub_year }}</dd>
+        <dt class="col-sm-3">Venue</dt>
+        <dd class="col-sm-9">
+            {% if paper.venue %}
+                <a href="{{ url_for('venues.view_venue', venue_id=paper.venue.venue_id) }}">{{ paper.venue.name }}</a>
+            {% else %}—{% endif %}
+        </dd>
+        <dt class="col-sm-3">DOI</dt><dd class="col-sm-9">{{ paper.doi or '—' }}</dd>
+        <dt class="col-sm-3">Citation Count</dt><dd class="col-sm-9"><span class="badge bg-warning text-dark">{{ paper.citation_count }}</span></dd>
+    </dl>
+    {% if paper.abstract %}
+    <hr>
+    <h5>Abstract</h5>
+    <p>{{ paper.abstract }}</p>
+    {% endif %}
+</div>
+<div class="mt-3">
+    <a href="{{ url_for('papers.edit_paper', paper_id=paper.paper_id) }}" class="btn btn-primary">Edit</a>
+    <a href="{{ url_for('papers.list_papers') }}" class="btn btn-secondary">Back to List</a>
+</div>
+
+<!-- Citations -->
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white"><i class="bi bi-arrow-right"></i> This Paper Cites</div>
+            <ul class="list-group list-group-flush">
+                {% for p in paper.cites %}
+                <li class="list-group-item"><a href="{{ url_for('papers.view_paper', paper_id=p.paper_id) }}">{{ p.title|truncate(50) }}</a> <small class="text-muted">({{ p.pub_year }})</small></li>
+                {% else %}
+                <li class="list-group-item text-muted">No outgoing citations recorded.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white"><i class="bi bi-arrow-left"></i> Cited By</div>
+            <ul class="list-group list-group-flush">
+                {% for p in paper.cited_by %}
+                <li class="list-group-item"><a href="{{ url_for('papers.view_paper', paper_id=p.paper_id) }}">{{ p.title|truncate(50) }}</a> <small class="text-muted">({{ p.pub_year }})</small></li>
+                {% else %}
+                <li class="list-group-item text-muted">No incoming citations recorded.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

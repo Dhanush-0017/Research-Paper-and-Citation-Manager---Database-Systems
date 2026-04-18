@@ -1,0 +1,4 @@
+user_id,username,email,password_hash,full_name,affiliation
+1,dhanush,dhanush@fiu.edu,pbkdf2_hash_placeholder,Dhanush Nagarajan,Florida International University
+2,alice_ml,alice@stanford.edu,pbkdf2_hash_placeholder,Alice Chen,Stanford University
+3,bob_sys,bob@mit.edu,pbkdf2_hash_placeholder,Bob Martinez,MIT

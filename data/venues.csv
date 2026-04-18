@@ -1,0 +1,11 @@
+venue_id,name,type,publisher,country
+1,Neural Information Processing Systems (NeurIPS),conference,NeurIPS Foundation,USA
+2,International Conference on Machine Learning (ICML),conference,PMLR,USA
+3,Conference on Computer Vision and Pattern Recognition (CVPR),conference,IEEE,USA
+4,Association for Computational Linguistics (ACL),conference,ACL,USA
+5,arXiv,preprint,Cornell University,USA
+6,Nature,journal,Springer Nature,UK
+7,Operating Systems Design and Implementation (OSDI),conference,USENIX,USA
+8,ACM Symposium on Operating Systems Principles (SOSP),conference,ACM,USA
+9,International Conference on Learning Representations (ICLR),conference,ICLR,USA
+10,Journal of Machine Learning Research (JMLR),journal,MIT Press,USA

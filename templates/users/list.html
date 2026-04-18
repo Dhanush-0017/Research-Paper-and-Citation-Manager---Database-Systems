@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-person"></i> Users</h2>
+    <a href="{{ url_for('users.create_user') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add User</a>
+</div>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr><th>ID</th><th>Username</th><th>Full Name</th><th>Email</th><th>Affiliation</th><th>Joined</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.user_id }}</td>
+                    <td><a href="{{ url_for('users.view_user', user_id=u.user_id) }}">{{ u.username }}</a></td>
+                    <td>{{ u.full_name }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.affiliation or '—' }}</td>
+                    <td>{{ u.created_at.strftime('%Y-%m-%d') if u.created_at else '—' }}</td>
+                    <td>
+                        <a href="{{ url_for('users.edit_user', user_id=u.user_id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form method="POST" action="{{ url_for('users.delete_user', user_id=u.user_id) }}" class="d-inline" onsubmit="return confirm('Delete this user?')">
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="text-center text-muted">No users found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
